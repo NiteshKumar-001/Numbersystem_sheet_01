@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMBER SYSTEM AND MORE- Number System Sheet -1</title>
+    
+    <!-- MATHJAX CONFIGURATION -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .question-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .exam-tag {
+            color: #d97706;
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: #374151;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .final-score-container {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>NUMBER SYSTEM AND MORE- Number System Sheet -1</h1>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "1. What does each point on a number line represent?", exam: "(SSC SELECTION PHASE-XIII 2025)", options: ["Natural number", "Integer", "Rational number", "Real number"], correct: 3 },
+        { q: "2. Which of the following is both rational and an integer?", exam: "(SSC SELECTION PHASE-XIII 2025)", options: ["1/2", "3", "$\\sqrt{2}$", "$\\pi$"], correct: 1 },
+        { q: "3. Which one of the following is correct?", exam: "", options: ["Decimal expansion of a rational number is terminating", "Decimal expansion of a rational number is non-terminating", "Decimal expansion of an irrational number is terminating", "Decimal expansion of an irrational number is non-terminating and non-repeating"], correct: 3 },
+        { q: "4. Which of the following is true?", exam: "(SSC SELECTION PHASE-XIII 2025)", options: ["All whole numbers are rational", "All rational numbers are integers", "All integers are irrational", "No real number is rational"], correct: 0 },
+        { q: "5. Which of the following statements is NOT correct?\n1. There are only four single-digit prime numbers.\n2. There are infinitely many prime numbers.\n3. A prime number has only two factors.\n4. All prime numbers are odd.", exam: "Group D 20/09/2022(Morning)", options: ["1", "4", "2", "3"], correct: 0 },
+        { q: "6. Which of the following statements is true?", exam: "RRB NTPC 05/01/2021 (Morning)", options: ["Every complex number can be expressed in the form of a real number.", "Every integer is a natural number.", "Every real number can be written in the complex form.", "Every real number is an integer."], correct: 2 },
+        { q: "7. Which one of the following is not correct?", exam: "", options: ["1 is neither prime nor composite", "0 is neither positive nor negative", "If p x q is even, then p and q are always even", "$\\sqrt{2}$ is an irrational number"], correct: 2 },
+        { q: "8. Which of the following statements is false?", exam: "RRB NTPC 22/01/2021 (Morning)", options: ["There is no largest natural number.", "1 is the smallest natural number.", "All natural numbers together with zero are called integers.", "There is no largest whole number."], correct: 2 },
+        { q: "9. Consider the following statements and decide which of them are correct.\n1. Every prime number is odd.\n2. Product of any two prime numbers is odd", exam: "RRB NTPC 09/02/2021 (Morning)", options: ["Both 1 and 2", "2 alone", "Neither 1 nor 2", "1 alone"], correct: 2 },
+        { q: "10. If n is a natural number, then $\\sqrt{n}$ is?", exam: "", options: ["Always a natural number", "Always a rational number", "Always an irrational number", "Either a natural number or an irrational number"], correct: 3 },
+        { q: "11. Two consecutive natural numbers are always _____.", exam: "", options: ["co-prime numbers", "prime numbers", "odd numbers", "even numbers"], correct: 0 },
+        { q: "12. Consider the following statements in respect of two integers p and q (both > 1) which are relatively prime:\n1. Both p and q may be prime numbers.\n2. Both p and q may be composite numbers.\n3. one of p and q may be prime and the other composite.\nWhich of the above statements are correct?", exam: "", options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], correct: 3 },
+        { q: "13. Which of the following statements is not true?", exam: "", options: ["The difference of two prime numbers, both greater than 2, is divisible by 2.", "For two different integers m, n and a prime number p, if p divides the product m x n, then p divides either m or n.", "If a number is of the form 6n-1 (n being a natural number), then it is a prime number.", "There is only one set of three prime numbers such that there is a gap of 2 between two adjacent prime numbers."], correct: 2 },
+        { q: "14. Consider the following statements\n1. Of two consecutive integers one is even.\n2. Square of an odd integer is of the form 8n + 1\nWhich of the above statements is/are correct?", exam: "", options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], correct: 2 },
+        { q: "15. The sum of the smallest three-digit prime number and the largest three-digit prime number is:", exam: "(DP CONSTABLE 2023)", options: ["1104", "1098", "1100", "1093"], correct: 1 },
+        { q: "16. If 'a' and 'b' are prime numbers, which of the following CANNOT be the sum of 'a' and 'b'? (Where a and b are distinct prime numbers)", exam: "", options: ["6", "10", "28", "14"], correct: 0 },
+        { q: "17. Which of the following pairs is NOT a pair of twin primes?", exam: "RRB ALP 21/08/2018 (Afternoon)", options: ["71,73", "191, 193", "131,133", "11,13"], correct: 2 },
+        { q: "18. Which of the following pairs of numbers are relatively prime to each other?", exam: "(DP CONSTABLE 2023)", options: ["103,113", "51, 119", "27,51", "98,567"], correct: 0 },
+        { q: "19. The number of prime numbers lying between 333 and 346 is:", exam: "", options: ["1", "2", "3", "4"], correct: 0 },
+        { q: "20. Which of the following is an irrational number?", exam: "ALP Tier II 21/01/2019 (Afternoon)", options: ["$\\sqrt{3}x\\sqrt{27}$", "$4\\sqrt{4}$", "$\\sqrt{169}-\\sqrt{196}$", "$\\sqrt{9}+\\sqrt{7}$"], correct: 3 },
+        { q: "21. Which of the following is a rational number?", exam: "RRB NTPC 27/03/2021 (Morning)", options: ["$(\\sqrt{2}+\\sqrt{5})^{2}$", "$2+\\sqrt{5}$", "$2-\\sqrt{5}$", "$(\\sqrt{2}+\\frac{1}{\\sqrt{8}})$"], correct: 3 },
+        { q: "22. If the sum of all the prime numbers is 'x' and that of all the odd prime numbers is 'y', then what is the value of x - y?", exam: "", options: ["0", "2", "$\\infty$", "None of the above"], correct: 1 },
+        { q: "23. All odd prime numbers to 110 are multiplied together. What is the unit digit in this product?", exam: "", options: ["0", "37", "5", "35"], correct: 2 },
+        { q: "24. What is the sum of the largest and the smallest 4 digit numbers made by using single digit prime numbers (without repetition)?", exam: "(UPSC CDS-2 2024)", options: ["7887", "7997", "8998", "9889"], correct: 3 },
+        { q: "25. How many composite numbers are there from 53 to 97?", exam: "", options: ["35", "37", "36", "38"], correct: 0 },
+        { q: "26. If $N^2-33$, $N^2-31$ and $N^2-29$ are prime numbers, then what is the number of possible values of N, where N is an integer?", exam: "", options: ["1", "2", "6", "None of these"], correct: 1 },
+        { q: "27. The sum of three prime numbers is 100. If one of them exceeds another by 36, then one of the numbers is?", exam: "", options: ["17", "29", "43", "None of the above"], correct: 3 },
+        { q: "28. x, y and z are prime number and x + y + z = 38. What is the maximum value of x?", exam: "", options: ["19", "23", "31", "29"], correct: 2 },
+        { q: "29. 'AB' is 2 digit prime number where A is not equal to B, if digits are reversed new number 'BA' is also a prime number. Then find sum of all such numbers.", exam: "", options: ["374", "396", "407", "418"], correct: 3 },
+        { q: "30. What is the remainder obtained when a prime number greater than 7 is divided by 6?", exam: "(DP CONSTABLE 2023)", options: ["1 or 5", "2 or 3", "3 or 5", "2 or 5"], correct: 0 },
+        { q: "31. Let N be a three-digit positive integer such that the unit digit of N is prime and the product of all the digits of N is also prime. The number of possible values of N is:", exam: "(DP CONSTABLE 2023)", options: ["12", "3", "4", "8"], correct: 2 },
+        { q: "32. If 11x + 5y is a prime number where x, y are natural numbers, then what is the minimum value of (x+y)?", exam: "", options: ["3", "4", "5", "6"], correct: 2 },
+        { q: "33. Let x and y be natural numbers, each less than 20, such that that x, y, x+y and x-y are prime numbers. How many such combinations of (x,y,x+y,x-y) are possible?", exam: "(UPSC CDS-II 2025)", options: ["One", "Two", "Three", "None"], correct: 0 },
+        { q: "34. Consider the first 100 natural numbers. How many of them are not divisible by any one of 2, 3, 5, 7 and 9?", exam: "(UPSC CSAT 2025)", options: ["20", "21", "22", "23"], correct: 2 },
+        { q: "35. Let both p and k be prime numbers such that $(p^2+k)$ is also a prime number less than 30. What is the number of possible values of k?", exam: "(UPSC CSAT 2025)", options: ["4", "5", "6", "7"], correct: 1 },
+        { q: "36. Consider the following statements in respect of the sum S=x+y+z, where x, y and z are distinct prime numbers each less than 10?\n1. The unit digit of S can be 0.\n2. The unit digit of S can be 9.\n3. The unit digit of S can be 5.\nWhich of the following statements given above are correct?", exam: "(UPSC CSAT 2024)", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], correct: 2 },
+        { q: "37. Consider the following in respect of prime number p and composite number c.\nI. p+c can be even\nII. 2p+c can be odd\nIII. pc can be odd\nWhich of the statements given above are correct?", exam: "", options: ["I and II only", "II and III only", "I and III only", "I, II and III"], correct: 3 },
+        { q: "38. How many non-square natural numbers lie between 5022 and 5132?", exam: "(SSC SELECTION PHASE-XIII 2025)", options: ["11164", "11155", "11165", "11154"], correct: 3 },
+        { q: "39. How many pairs (m, n) of positive integers satisfy the equation $m^2+105=n^2$?", exam: "", options: ["5", "2", "3", "4"], correct: 3 },
+        { q: "40. Suppose n is a positive integer such that $(n^2+48)$ is a perfect square. What is the number of such n?", exam: "", options: ["One", "Two", "Three", "Four"], correct: 2 },
+        { q: "41. Which one of the following rational numbers has non-terminating and repeating decimal expansion?", exam: "", options: ["$\\frac{15}{1600}$", "Option B", "$\\frac{35}{50}$", "$\\frac{23}{8}$"], correct: 3 },
+        { q: "42. Find the difference between the place value and face value of 6 in 516372?", exam: "RRB NTPC 25/01/2021 (Evening)", options: ["5994", "5394", "5998", "6698"], correct: 0 },
+        { q: "43. What is the place value of 5 in the number 56789214?", exam: "RRB NTPC 29/01/2021 (Evening)", options: ["$5\\times10^{5}$", "$5\\times10^{7}$", "$5\\times10^{6}$", "$5\\times10^{4}$"], correct: 1 }
+    ];
+
+    let currentScore = 0;
+    const totalQuestions = quizData.length;
+    const labels = ["A. ", "B. ", "C. ", "D. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalQuestions;
+
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        if (data.exam) {
+            questionText.innerHTML = `${data.q} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerText = data.q;
+        }
+        
+        card.appendChild(questionText);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "options-grid";
+
+        const feedbackBox = document.createElement("div");
+        feedbackBox.className = "feedback-box";
+
+        data.options.forEach((optionText, oIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = labels[oIndex] + optionText;
+
+            btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+            
+            optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedbackBox);
+        quizListElement.appendChild(card);
+    });
+
+    // Force MathJax to process the page after the JavaScript finishes building it
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is Option ${labels[correctIndex].trim()}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
